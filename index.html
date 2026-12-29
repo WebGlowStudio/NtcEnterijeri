@@ -208,33 +208,41 @@ footer{background:#110e0b; color:#b9aa97; padding:46px 0 34px; font-size:14px}
 .foot .brand .b1{font-size:22px}
 .credit{color:#d8c7b1}
 
-/* ---------- entrance overlay ---------- */
 .entrance{position:fixed; inset:0; z-index:200; background:transparent; display:flex; align-items:center; justify-content:center; overflow:hidden; perspective:1600px}
 .entrance.gone{display:none}
 .entrance .door-panel{position:absolute; top:0; bottom:0; width:50.2%; background:
-   repeating-linear-gradient(90deg, rgba(214,168,104,.035) 0 1px, transparent 1px 90px),
-   radial-gradient(ellipse at 50% 40%, #2a211a 0%, #171310 55%, #0e0b09 100%);
+   radial-gradient(ellipse 46% 40% at 50% 40%, rgba(214,168,104,.20) 0%, rgba(181,132,67,.08) 42%, rgba(23,19,16,0) 72%),
+   radial-gradient(ellipse 90% 80% at 50% 45%, #2b221a 0%, #1a1410 52%, #0c0907 100%);
+   background-size:100vw 100vh; background-repeat:no-repeat;
    transition:transform 1s cubic-bezier(.7,0,.2,1); z-index:1}
-.entrance .door-panel.left{left:0; border-right:1px solid rgba(214,168,104,.45)}
-.entrance .door-panel.right{right:0; background-position: right top, right top; border-left:1px solid rgba(214,168,104,.45)}
+.entrance .door-panel.left{left:0; background-position:left top; border-right:1px solid rgba(214,168,104,.28)}
+.entrance .door-panel.right{right:0; background-position:right top; border-left:1px solid rgba(214,168,104,.28)}
 .entrance.open .door-panel.left{transform:translateX(-101%)}
 .entrance.open .door-panel.right{transform:translateX(101%)}
 .entrance.open{pointer-events:none}
-.entrance-arch{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(560px, 86vw); height:min(760px, 92vh); border:1px solid rgba(214,168,104,.35); border-bottom:0; border-radius:999px 999px 0 0; z-index:2; pointer-events:none; transition:opacity .5s}
-.entrance-inner{position:relative; z-index:3; text-align:center; color:#F3EBDF; padding:20px; width:min(520px, 92vw); transition:opacity .45s, transform .6s}
+.entrance-arch{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(600px, 90vw); height:min(820px, 94vh); border:1px solid rgba(214,168,104,.16); border-bottom:0; border-radius:999px 999px 0 0; z-index:2; pointer-events:none; transition:opacity .5s}
+.entrance-arch::before{content:""; position:absolute; inset:12px 12px 0; border:1px solid rgba(214,168,104,.08); border-bottom:0; border-radius:999px 999px 0 0}
+.entrance-inner{position:relative; z-index:3; text-align:center; color:#F3EBDF; padding:16px; width:min(520px, 94vw); transition:opacity .45s, transform .6s}
 .entrance.open .entrance-inner, .entrance.open .entrance-arch{opacity:0}
-.entrance .roof-sil{display:block; width:150px; margin:0 auto 6px}
-.ent-brand{font-family:var(--serif); font-size:clamp(34px,6vw,52px); letter-spacing:.24em; color:var(--gold); line-height:1; margin:8px 0 6px; padding-left:.24em}
-.ent-sub{font-size:11px; letter-spacing:.46em; color:#cbbba6; margin-bottom:22px; padding-left:.46em}
-.ent-house{display:block; width:min(300px, 70vw); margin:0 auto 22px; height:auto}
-.key-btn{outline:none; display:inline-flex; flex-direction:column; align-items:center; gap:12px; background:transparent; border:0; color:var(--gold); padding:6px 10px}
-.key-btn .key{width:118px; height:52px; transition:transform .8s cubic-bezier(.6,.05,.25,1); filter:drop-shadow(0 0 10px rgba(214,168,104,.35))}
+.ent-emblem{display:block; width:min(330px, 74vw); max-height:46vh; margin:0 auto 4px; height:auto; filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.ent-brand{font-family:var(--serif); font-weight:500; font-size:clamp(38px,6vw,54px); letter-spacing:.22em; line-height:1; margin:6px 0 10px; padding-left:.22em;
+  background:linear-gradient(180deg, #F5DFB0 0%, #D6A868 48%, #9E7034 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.ent-sub{font-family:var(--serif); font-size:14px; letter-spacing:.22em; color:#d9bf92; margin:0 0 6px; padding-left:.22em; text-transform:uppercase}
+.ent-rule{display:flex; align-items:center; justify-content:center; gap:12px; margin:14px auto 18px; width:min(260px, 64vw)}
+.ent-rule i{flex:1; height:1px; background:linear-gradient(90deg, rgba(214,168,104,0), rgba(214,168,104,.7))}
+.ent-rule i:last-child{background:linear-gradient(90deg, rgba(214,168,104,.7), rgba(214,168,104,0))}
+.ent-rule b{width:6px; height:6px; transform:rotate(45deg); border:1px solid #D6A868; display:block}
+.key-btn{outline:none; display:inline-flex; flex-direction:column; align-items:center; gap:14px; background:transparent; border:0; color:var(--gold); padding:4px 10px}
+.key-btn .key-ring{width:96px; height:96px; border-radius:50%; border:1px solid rgba(214,168,104,.55); display:flex; align-items:center; justify-content:center; position:relative; background:radial-gradient(circle, rgba(214,168,104,.10) 0%, rgba(214,168,104,0) 70%); transition:border-color .3s, background .3s}
+.key-btn .key-ring::before{content:""; position:absolute; inset:6px; border-radius:50%; border:1px solid rgba(214,168,104,.18)}
+.key-btn:hover .key-ring{border-color:#F5DFB0; background:radial-gradient(circle, rgba(214,168,104,.18) 0%, rgba(214,168,104,0) 72%)}
+.key-btn .key{width:70px; height:30px; transition:transform .8s cubic-bezier(.6,.05,.25,1); filter:drop-shadow(0 0 8px rgba(214,168,104,.35))}
 .entrance.unlocking .key-btn .key{transform:rotate(90deg)}
-.key-btn .kt{display:inline-flex; align-items:center; min-height:48px; padding:10px 26px; border:1px solid var(--gold); border-radius:999px; font-size:14px; font-weight:600; letter-spacing:.08em; color:#1d150e; background:var(--gold)}
-.key-btn:hover .kt{background:#e3ba80}
-.key-btn:focus-visible .kt{box-shadow:0 0 0 3px rgba(247,242,234,.55)}
+.key-btn .kt{display:inline-flex; align-items:center; min-height:46px; padding:11px 30px; border:1px solid rgba(214,168,104,.75); border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:#F1DDB4; background:rgba(23,19,16,.35); transition:background .3s, color .3s, border-color .3s}
+.key-btn:hover .kt{background:linear-gradient(180deg, #F0D6A4, #C8975A); color:#1d150e; border-color:#F0D6A4}
+.key-btn:focus-visible .kt{box-shadow:0 0 0 3px rgba(245,223,176,.45)}
 .entrance.unlocking .door-panel{filter:brightness(1.08)}
-.ent-note{font-size:13px; color:#a99884; margin-top:14px}
+.ent-note{font-family:var(--serif); font-style:italic; font-size:16px; color:#b8a58c; margin:16px 0 0}
 .skip{position:absolute; right:18px; bottom:16px; z-index:4; background:transparent; border:0; color:#a99884; font-size:13px; text-decoration:underline; padding:8px}
 .entrance.open .skip{display:none}
 
@@ -278,6 +286,9 @@ footer{background:#110e0b; color:#b9aa97; padding:46px 0 34px; font-size:14px}
   .proc-grid{grid-template-columns:1fr}
   .hero-cta .btn, .send-row .btn, .contact-actions .btn{width:100%}
   .entrance-arch{height:94vh}
+  .ent-emblem{width:min(290px, 72vw); max-height:42vh}
+  .key-btn .key-ring{width:84px; height:84px}
+  .key-btn .key{width:62px; height:27px}
 }
 @media (prefers-reduced-motion: reduce){
   *{transition-duration:.01ms !important}
@@ -294,29 +305,72 @@ footer{background:#110e0b; color:#b9aa97; padding:46px 0 34px; font-size:14px}
   <div class="door-panel right" aria-hidden="true"></div>
   <div class="entrance-arch" aria-hidden="true"></div>
   <div class="entrance-inner">
-    <svg class="roof-sil" viewBox="0 0 150 44" aria-hidden="true"><path d="M4 40 L40 10 L58 26 L75 6 L92 26 L110 10 L146 40" fill="none" stroke="#D6A868" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 40 L40 25 L58 40 M92 40 L110 25 L128 40" fill="none" stroke="#B58443" stroke-width="1"/></svg>
-    <div class="ent-brand">NTC</div>
-    <div class="ent-sub">ENTERIJERI</div>
-    <svg class="ent-house" viewBox="0 0 300 230" aria-hidden="true">
-      <path d="M30 110 L150 22 L270 110" fill="none" stroke="#D6A868" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M48 110 L150 36 L252 110" fill="none" stroke="#B58443" stroke-width=".9"/>
-      <path d="M52 108 V214 H248 V108" fill="none" stroke="#D6A868" stroke-width="1.6"/>
-      <path d="M30 214 H270" stroke="#D6A868" stroke-width="1.6"/>
-      <g fill="#E9BE7C" fill-opacity=".85" stroke="#D6A868" stroke-width="1.2">
-        <rect x="72" y="126" width="34" height="40"/><rect x="194" y="126" width="34" height="40"/>
+    <svg class="ent-emblem" viewBox="0 0 360 372" aria-hidden="true">
+      <defs>
+        <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5DFB0"/><stop offset=".5" stop-color="#D6A868"/><stop offset="1" stop-color="#9E7034"/></linearGradient>
+        <linearGradient id="egv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5DFB0"/><stop offset=".55" stop-color="#D6A868"/><stop offset="1" stop-color="#9E7034"/></linearGradient>
+        <radialGradient id="ewin" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#F8E4B8" stop-opacity=".95"/><stop offset="1" stop-color="#C8975A" stop-opacity=".75"/></radialGradient>
+        <radialGradient id="espot" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#D6A868" stop-opacity=".16"/><stop offset="1" stop-color="#D6A868" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="180" cy="180" r="176" fill="url(#espot)"/>
+      <!-- outer hairline arch frame -->
+      <path d="M52 330 V176 a128 128 0 0 1 256 0 V330" fill="none" stroke="url(#eg)" stroke-width=".7" opacity=".45"/>
+      <!-- double-line pitched roof peak -->
+      <path d="M62 176 L180 62 L298 176" fill="none" stroke="url(#eg)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M78 176 L180 78 L282 176" fill="none" stroke="url(#eg)" stroke-width=".8" stroke-linejoin="round" opacity=".85"/>
+      <!-- eaves -->
+      <path d="M54 176 H84 M276 176 H306" stroke="url(#eg)" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- 4-pane window under the peak -->
+      <rect x="166" y="108" width="28" height="28" fill="url(#ewin)" stroke="url(#eg)" stroke-width="1"/>
+      <path d="M180 108 V136 M166 122 H194" stroke="#3a2a19" stroke-width=".9"/>
+      <!-- walls -->
+      <path d="M88 176 V318 M272 176 V318" stroke="url(#eg)" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- side windows, arched, hairline -->
+      <g fill="none" stroke="url(#eg)" stroke-width=".9">
+        <path d="M108 262 V222 a14 14 0 0 1 28 0 V262 Z"/>
+        <path d="M224 262 V222 a14 14 0 0 1 28 0 V262 Z"/>
       </g>
-      <path d="M89 126 V166 M72 146 H106 M211 126 V166 M194 146 H228" stroke="#5a4126" stroke-width="1"/>
-      <path d="M126 214 V160 a24 24 0 0 1 48 0 V214 Z" fill="#2b211a" stroke="#D6A868" stroke-width="1.5"/>
-      <path d="M150 138 V214" stroke="#B58443" stroke-width="1"/>
-      <circle cx="143" cy="180" r="2" fill="#D6A868"/><circle cx="157" cy="180" r="2" fill="#D6A868"/>
+      <g fill="#E9BE7C" fill-opacity=".22">
+        <path d="M108 262 V222 a14 14 0 0 1 28 0 V262 Z"/>
+        <path d="M224 262 V222 a14 14 0 0 1 28 0 V262 Z"/>
+      </g>
+      <path d="M122 210 V262 M108 236 H136 M238 210 V262 M224 236 H252" stroke="url(#eg)" stroke-width=".6" opacity=".8"/>
+      <!-- arched double doors -->
+      <path d="M146 318 V226 a34 34 0 0 1 68 0 V318 Z" fill="#1d1611" stroke="url(#eg)" stroke-width="1.3"/>
+      <path d="M154 318 V228 a26 26 0 0 1 52 0 V318" fill="none" stroke="url(#eg)" stroke-width=".6" opacity=".8"/>
+      <path d="M180 194 V318" stroke="url(#eg)" stroke-width=".8"/>
+      <circle cx="173" cy="262" r="1.6" fill="#F5DFB0"/><circle cx="187" cy="262" r="1.6" fill="#F5DFB0"/>
+      <!-- base line -->
+      <path d="M70 318 H290" stroke="url(#eg)" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- sweeping semi-circle arch framing the lower curve -->
+      <path d="M96 330 a84 40 0 0 0 168 0" fill="none" stroke="url(#eg)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M118 330 a62 28 0 0 0 124 0" fill="none" stroke="url(#eg)" stroke-width=".6" opacity=".6"/>
+      <circle cx="180" cy="370" r="1.8" fill="#D6A868"/>
     </svg>
+    <div class="ent-brand">NTC</div>
+    <div class="ent-sub">Enterijeri</div>
+    <div class="ent-rule" aria-hidden="true"><i></i><b></b><i></i></div>
     <button class="key-btn" id="unlockBtn" type="button" aria-label="Otključaj i uđite na sajt">
-      <svg class="key" viewBox="0 0 118 52" aria-hidden="true">
-        <circle cx="26" cy="26" r="17" fill="none" stroke="#D6A868" stroke-width="4"/>
-        <circle cx="26" cy="26" r="7" fill="none" stroke="#B58443" stroke-width="2"/>
-        <path d="M43 26 H110" stroke="#D6A868" stroke-width="4" stroke-linecap="round"/>
-        <path d="M96 26 V40 M106 26 V36" stroke="#D6A868" stroke-width="4" stroke-linecap="round"/>
+      <span class="key-ring">
+      <svg class="key" viewBox="0 0 140 60" aria-hidden="true">
+        <defs>
+          <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5DFB0"/><stop offset=".5" stop-color="#D6A868"/><stop offset="1" stop-color="#9E7034"/></linearGradient>
+        </defs>
+        <!-- quatrefoil bow -->
+        <circle cx="30" cy="30" r="19" fill="none" stroke="url(#kg)" stroke-width="1.6"/>
+        <path d="M30 17.5 a6.5 6.5 0 1 1 0 0.01 M30 30 m0 6.5 a6.5 6.5 0 1 0 0 0.01 M17.5 30 a6.5 6.5 0 1 1 0.01 0 M36 30 a6.5 6.5 0 1 0 0.01 0" fill="none" stroke="url(#kg)" stroke-width="1" opacity=".9"/>
+        <circle cx="30" cy="30" r="2.2" fill="url(#kg)"/>
+        <!-- collar -->
+        <path d="M49 24 V36 M53 25 V35" stroke="url(#kg)" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- slender shaft -->
+        <path d="M49 30 H128" stroke="url(#kg)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M128 26 V34" stroke="url(#kg)" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- fine teeth -->
+        <path d="M112 30 V40 M118 30 V37 M124 30 V41" stroke="url(#kg)" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- sheen -->
+        <path d="M58 28.6 H104" stroke="#FBEBC8" stroke-width=".6" stroke-linecap="round" opacity=".8"/>
       </svg>
+      </span>
       <span class="kt">Otključaj · Ključ u ruke</span>
     </button>
     <p class="ent-note">Okrenite ključ i otvorite vrata svog novog enterijera.</p>
